@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>平假名即時轉換設定</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon">あ</span>
+        <div>
+          <h1>平假名即時轉換</h1>
+          <p class="subtitle">本機離線解析・即時顯示讀音</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title">選取文字觸發方式</h2>
+      <div class="radio-group" id="triggerModeGroup">
+        <label class="radio-card">
+          <input type="radio" name="triggerMode" value="auto" />
+          <div class="radio-content">
+            <div class="radio-label">自動彈出浮動視窗 <span class="badge">預設</span></div>
+            <div class="radio-desc">選取日文漢字或片假名後立即顯示讀音</div>
+          </div>
+        </label>
+
+        <label class="radio-card">
+          <input type="radio" name="triggerMode" value="button" />
+          <div class="radio-content">
+            <div class="radio-label">顯示小按鈕，點擊展開</div>
+            <div class="radio-desc">選取文字旁出現「あ」按鈕，需要時再點開</div>
+          </div>
+        </label>
+
+        <label class="radio-card">
+          <input type="radio" name="triggerMode" value="manual" />
+          <div class="radio-content">
+            <div class="radio-label">僅右鍵選單 / 快捷鍵</div>
+            <div class="radio-desc">完全不干擾平常反白選字，手動觸發轉換</div>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">預設顯示格式</h2>
+      <div class="segmented" id="displayModeGroup">
+        <button type="button" class="seg-btn" data-mode="furigana">振假名＋平假名</button>
+        <button type="button" class="seg-btn" data-mode="hiragana">純平假名</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">快速測試</h2>
+      <div class="test-row">
+        <input
+          type="text"
+          id="testInput"
+          class="test-input"
+          placeholder="輸入日文，例如：先生"
+          value="先生"
+        />
+        <button type="button" id="testBtn" class="test-btn">轉換</button>
+      </div>
+      <div id="testResult" class="test-result hidden"></div>
+    </section>
+
+    <footer class="footer">
+      <div>右鍵選單與快捷鍵 <kbd>Alt+Shift+H</kbd> 在所有模式下皆可使用</div>
+      <div class="footer-sub">Google Docs 請選字後按 <kbd>Cmd+C</kbd> / <kbd>Ctrl+C</kbd> 觸發</div>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
