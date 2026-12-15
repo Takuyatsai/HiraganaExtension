@@ -44,11 +44,11 @@ flowchart LR
 
 ### 方法 A：從本機建置（開發者）
 
-需求：Node.js 18+
+需求：Node.js 18+、Git（還沒安裝 Git 或不確定有沒有裝？請先看 [Git 安裝與檢查教學](docs/install-git.md)，確認 `git --version` 有跳出版本號再繼續）
 
 ```bash
-git clone https://github.com/<your-username>/HiraganaExpansion.git
-cd HiraganaExpansion
+git clone https://github.com/Takuyatsai/HiraganaExtension.git
+cd HiraganaExtension
 npm install
 npm run build
 ```
@@ -56,7 +56,7 @@ npm run build
 建置完成後，產出位於 `dist/` 資料夾：
 1. 在 Chrome 開啟 `chrome://extensions`
 2. 開啟右上角 **「開發人員模式」**
-3. 點擊 **「載入未封裝項目」**，選擇 `dist/` 資料夾即可使用
+3. 點擊 **「載入未封裝項目」**，選擇裡面的 **`dist/`** 資料夾（注意不是專案根目錄）即可使用
 
 ### 方法 B：從 GitHub Releases 下載（一般使用者）
 
@@ -95,7 +95,7 @@ npm run build
 ### 目錄結構
 
 ```text
-HiraganaExpansion/
+HiraganaExtension/
 ├── manifest.json                 # Chrome Extension Manifest V3 設定
 ├── src/
 │   ├── background/
@@ -111,6 +111,8 @@ HiraganaExpansion/
 │       ├── popup.html            # 擴充設定面板與快速測試
 │       ├── popup.css
 │       └── popup.js
+├── docs/
+│   └── install-git.md            # Git 安裝與版本檢查教學
 ├── scripts/
 │   ├── build.mjs                 # 打包腳本（複製檔案與 Kuromoji 字典至 dist/）
 │   └── generate-icons.mjs        # PNG 圖示產生腳本
