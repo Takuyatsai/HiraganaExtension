@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "平假名即時轉換 (Hiragana Helper)",
+  "version": "1.0.0",
+  "description": "選取日文文字即可在本機即時顯示平假名與振假名讀音，支援一鍵複製、右鍵選單與快捷鍵。",
+  "permissions": [
+    "contextMenus",
+    "offscreen",
+    "storage",
+    "clipboardRead"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "平假名即時轉換設定",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "convert-selection": {
+      "suggested_key": {
+        "default": "Alt+Shift+H",
+        "mac": "Alt+Shift+H"
+      },
+      "description": "將選取的日文文字轉換成平假名"
+    }
+  }
+}
